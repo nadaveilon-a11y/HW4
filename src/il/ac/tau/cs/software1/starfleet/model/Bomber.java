@@ -14,6 +14,7 @@ public class Bomber extends myBattleShip {
 
 	private int numberOfTechnicians;
 	private final static int BASE_COST = 5000;
+	private final static int DISCOUNT = 10;
 
 	public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons, int numberOfTechnicians) {
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
@@ -22,7 +23,7 @@ public class Bomber extends myBattleShip {
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		return (int) (BASE_COST + (int) (this.getWeaponsCost() * (10-this.numberOfTechnicians))/10);
+		return (int) (BASE_COST + (int) (this.getWeaponsCost() * (DISCOUNT-this.numberOfTechnicians))/DISCOUNT);
 	}
 
 	// The number of technicians on the ship (between 0 and 5)

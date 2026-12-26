@@ -5,7 +5,11 @@ import java.util.List;
 
 import javax.swing.table.AbstractTableModel;
 
+import il.ac.tau.cs.software1.starfleet.model.CrewMember;
+import il.ac.tau.cs.software1.starfleet.model.Cylon;
+import il.ac.tau.cs.software1.starfleet.model.Officer;
 import il.ac.tau.cs.software1.starfleet.model.Spaceship;
+import il.ac.tau.cs.software1.starfleet.model.mySpaceship;
 
 /*
  * The table model of the table of ships: it tells the table (a JTable) what to show in every
@@ -58,15 +62,31 @@ public class ShipsTableModel extends AbstractTableModel {
 	// Returns the number of rows of the table
 	@Override
 	public int getRowCount() {
-		// TODO (Question 12): implement
-		return 0;
+		return ships.size();
 	}
 
 	// Returns the value that the table shows in the given row and column. The columns are
 	// described by COLUMN_NAMES, and the value of a column is of the class in COLUMN_CLASSES.
 	@Override
 	public Object getValueAt(int row, int column) {
-		// TODO (Question 12): implement
-		return null;
+		Spaceship spaceShip = ships.get(row);
+		switch (column) {
+		case 0:
+			return spaceShip.getName();
+		case 1:
+			return spaceShip.getClass().getSimpleName();
+		case 2:
+			return spaceShip.getCommissionYear();
+		case 3:
+			return spaceShip.getMaximalSpeed();
+		case 4:
+			return spaceShip.getFirePower();
+		case 5:
+			return spaceShip.getCrewMembers().size();
+		case 6:
+			return spaceShip.getAnnualMaintenanceCost();
+		default:
+			throw new IllegalArgumentException("No such column: " + column);
+		}
 	}
 }

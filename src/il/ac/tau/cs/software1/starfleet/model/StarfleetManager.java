@@ -1,7 +1,11 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -15,16 +19,29 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		List<String> list = new ArrayList<>();
+		List<Spaceship> fleetCopy = new ArrayList<>(fleet);
+		Collections.sort(fleetCopy, (a, b) -> {
+			int check = Integer.compare(b.getFirePower(), a.getFirePower());
+			if (check!=0) return check;
+			check = Integer.compare(b.getCommissionYear(), a.getCommissionYear());
+			if (check!=0) return check;
+			check = a.getName().compareTo(b.getName());
+			return check;});
+		for(Spaceship s: fleetCopy) list.add(s.toString());
+		return list;
 	}
 
 	/**
 	 * Returns a map containing ship type names as keys (the class name) and the number of instances created for each type as values
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
-		// TODO (Question 5): implement
-		return null;
+		Map<String, Integer> map = new HashMap<>();
+		for(Spaceship s: fleet){
+			int num = map.getOrDefault(s.getClass().getSimpleName(), 0);
+			map.put(s.getClass().getSimpleName(), num + 1);
+		}
+		return map;
 
 	}
 
@@ -33,8 +50,9 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
+		int sum = 0;
+		for(Spaceship s: fleet) sum += s.getAnnualMaintenanceCost();
+		return sum;
 
 	}
 
@@ -43,9 +61,14 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
-
+		Set<String> set = new HashSet<>();
+		for(Spaceship s: fleet){
+			if (s instanceof myBattleShip){
+				myBattleShip sBattleShip = (myBattleShip) s;
+				for (Weapon w: sBattleShip.getWeapon()) set.add(w.getName());
+			}
+		}
+		return set;
 	}
 
 	/*
@@ -76,7 +99,7 @@ public class StarfleetManager {
 				}
 			}
 		}
-		return sumOfAges / numberOfOfficers;
+		return ((float) sumOfAges) / numberOfOfficers;
 	}
 
 	/*
@@ -84,9 +107,20 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		Map<Officer, Spaceship> map = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			List<Officer> officers = new ArrayList<>();
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					officers.add((Officer) crewMember);
+				}
+			}
+			if (!officers.isEmpty()){
+				Collections.sort(officers, (a, b) -> b.getRank().compareTo(a.getRank()));
+				map.put(officers.getFirst(), ship);
+			}
+		}
+		return map;
 	}
 
 	/*
@@ -96,8 +130,26 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> map = new HashMap<>();
+		List<Map.Entry<OfficerRank, Integer>> list = new ArrayList<>();
+		for (Spaceship ship : fleet) {
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					Officer officerCrewMember = (Officer) crewMember;
+					int num = map.getOrDefault(officerCrewMember.getRank(), 0);
+					map.put(officerCrewMember.getRank(), num + 1);
+				}
+			}
+		}
+		for (Map.Entry<OfficerRank, Integer> ent: map.entrySet()){
+			list.add(ent);
+		}
+		Collections.sort(list, (a, b) -> {
+			int check = Integer.compare(a.getValue(), b.getValue());
+			if (check != 0) return check;
+			return a.getKey().compareTo(b.getKey());
+		});		
+		return list;
 	}
 
 }

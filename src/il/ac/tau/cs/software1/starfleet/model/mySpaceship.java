@@ -41,6 +41,25 @@ public abstract class mySpaceship implements Spaceship {
 		return this.crewMembers;
 	}
 
+	@Override
+	public boolean equals(Object obj){
+		if (this == obj) return true;
+		if (!(obj instanceof mySpaceship)) return false;
+		mySpaceship objSpaceship = (mySpaceship) obj;
+		return this.name.equals(objSpaceship.getName());
+	}
+
+	@Override
+	public int hashCode(){
+		return this.name.hashCode();
+	}
+
+	@Override
+	public String toString(){
+		String line = getClass().getSimpleName() + "\n\tName=" + this.getName() + "\n\tCommissionYear=" + this.getCommissionYear() + "\n\tMaximalSpeed=" + this.getMaximalSpeed() + "\n\tFirePower=" + this.getFirePower() +  "\n\tCrewMembers=" + this.getCrewMembers().size() + "\n\tAnnualMaintenanceCost=" + this.getAnnualMaintenanceCost();
+		return line;
+	}
+
 }
 
 

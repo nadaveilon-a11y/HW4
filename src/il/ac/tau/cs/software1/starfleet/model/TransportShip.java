@@ -38,6 +38,9 @@ public class TransportShip extends mySpaceship {
 		return passengerCapacity;
 	}
 
-	// TODO (Question 3): ships also need toString, equals and hashCode.
-	// Decide in which classes they should be written.
+	@Override
+	public String toString(){
+		String line = super.toString();
+		return line + "\n\tCargoCapacity=" + this.cargoCapacity + "\n\tPassengerCapacity=" + this.passengerCapacity;
+	}
 }
